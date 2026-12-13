@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://dlpvo5ug457nh"]
+
+[ext_resource type="AudioStream" uid="uid://baos82mamteii" path="res://The_sounds_of_gunshots_in_the_wild_west_Sound_effect_(HD) (trimmed by happyscribe.com).wav" id="1_aqk2v"]
+[ext_resource type="Script" uid="uid://ct4dwl464olbd" path="res://player.gd" id="1_f3sb7"]
+[ext_resource type="Script" uid="uid://dps35c0o0eoun" path="res://main.gd" id="2_fj7yv"]
+[ext_resource type="PackedScene" uid="uid://btblr46mge25a" path="res://target.tscn" id="3_tlwt5"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_f3sb7"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_fj7yv"]
+sky_material = SubResource("ProceduralSkyMaterial_f3sb7")
+
+[sub_resource type="Environment" id="Environment_tlwt5"]
+background_mode = 2
+sky = SubResource("Sky_fj7yv")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f3sb7"]
+albedo_color = Color(0, 0.49411765, 0.105882354, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iloao"]
+albedo_color = Color(1, 0.003921569, 0.16862746, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_iloao"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_f3sb7"]
+points = PackedVector3Array(-0.12520654, -0.532801, -0.4805069, 0.022783129, 0.4760704, 0.49888408, 0.16971254, 0.5591441, 0.46417162, 0.23105091, -0.8035912, 0.32045516, 0.40741014, 0.651043, -0.24352328, -0.4827893, 0.59484255, 0.082213186, -0.3628679, -0.68231165, 0.2896967, 0.46904355, -0.65452886, -0.06627126, -0.12744367, 0.8427015, -0.33810276, -0.39343542, -0.6839421, -0.24471663, 0.43825462, 0.62330925, 0.20084947, 0.0841477, 0.977454, 0.11479468, -0.06820232, -0.9764576, -0.12927033, 0.20054972, -0.56312895, -0.4514544, -0.18552664, 0.59545326, -0.4534751, -0.27336287, 0.59226835, 0.40775412, -0.0069364863, -0.47682306, 0.49966025, 0.37582088, -0.5886136, 0.31695515, 0.111579016, 0.5630594, -0.48117727, -0.41725034, 0.5278656, -0.27049688, -0.48454633, -0.59697217, -0.06650971, -0.27974695, 0.90856135, 0.05333608, -0.25019687, -0.8807117, 0.20531891, 0.263647, -0.90277094, -0.1273943, 0.29336792, 0.8715263, -0.15719566, 0.3734115, -0.5263189, -0.32824618, 0.4996626, 0.47664148, -0.0068885577, 0.053105574, 0.8750009, 0.32470253, -0.15454252, -0.5908538, 0.4658794, -0.09727988, -0.7823577, -0.39818847, -0.3876489, -0.49817133, 0.31564978, -0.30067965, -0.58799505, -0.38890144)
+
+[sub_resource type="LabelSettings" id="LabelSettings_tlwt5"]
+font_size = 50
+font_color = Color(0, 1, 0, 1)
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_aqk2v"]
+font_size = 31
+
+[sub_resource type="LabelSettings" id="LabelSettings_iloao"]
+font_size = 31
+
+[node name="World" type="Node3D" unique_id=1876926687]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1911553304]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=820029553]
+environment = SubResource("Environment_tlwt5")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1784531758]
+use_collision = true
+size = Vector3(14, 0, 14)
+material = SubResource("StandardMaterial3D_f3sb7")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1277729825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 7)
+use_collision = true
+size = Vector3(14, 1, 0.001)
+material = SubResource("StandardMaterial3D_iloao")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=1844158740]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -7)
+use_collision = true
+size = Vector3(14, 1, 0.001)
+material = SubResource("StandardMaterial3D_iloao")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=1639960261]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0.5, 0)
+use_collision = true
+size = Vector3(14, 1, 0.001)
+material = SubResource("StandardMaterial3D_iloao")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=410256335]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7, 0.5, 0)
+use_collision = true
+size = Vector3(14, 1, 0.001)
+material = SubResource("StandardMaterial3D_iloao")
+
+[node name="Pew" type="AudioStreamPlayer3D" parent="." unique_id=510356237]
+stream = ExtResource("1_aqk2v")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=2052270646]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
+script = ExtResource("1_f3sb7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=1470652032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_iloao")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=2121697818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("ConvexPolygonShape3D_f3sb7")
+
+[node name="Head" type="Node3D" parent="Player" unique_id=347530023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4854693, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player/Head" unique_id=926223980]
+
+[node name="RayCast3D" type="RayCast3D" parent="Player/Head/Camera3D" unique_id=215672961]
+target_position = Vector3(0, 0, -50)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1976190959]
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer" unique_id=1070323523]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Congrats" type="Label" parent="CanvasLayer/CenterContainer" unique_id=336455003]
+layout_mode = 2
+size_flags_horizontal = 4
+label_settings = SubResource("LabelSettings_tlwt5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/CenterContainer" unique_id=236283921]
+custom_minimum_size = Vector2(6, 6)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Enemies" type="Label" parent="CanvasLayer" unique_id=914041305]
+offset_left = 919.0
+offset_top = 19.0
+offset_right = 1127.0
+offset_bottom = 64.0
+text = "Enemies: 0/10"
+label_settings = SubResource("LabelSettings_aqk2v")
+
+[node name="Timer" type="Label" parent="CanvasLayer" unique_id=1157992489]
+offset_left = 18.0
+offset_top = 10.0
+offset_right = 170.0
+offset_bottom = 54.0
+text = "Time: 0.00"
+label_settings = SubResource("LabelSettings_iloao")
+
+[node name="main" type="Node3D" parent="." unique_id=574485907]
+script = ExtResource("2_fj7yv")
+target_scene = ExtResource("3_tlwt5")
